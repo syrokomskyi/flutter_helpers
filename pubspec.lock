@@ -44,7 +44,7 @@ packages:
   dart_helpers:
     dependency: "direct main"
     description:
-      path: "../dart_helpers"
+      path: "../dart-helpers"
       relative: true
     source: path
     version: "0.1.0"

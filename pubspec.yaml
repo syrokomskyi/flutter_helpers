@@ -16,7 +16,7 @@ environment:
 
 dependencies:
   dart_helpers:
-    path: ../dart_helpers
+    path: ../dart-helpers
   flutter:
     sdk: flutter
   json_dart: ^0.1.0
