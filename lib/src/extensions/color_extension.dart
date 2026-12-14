@@ -22,11 +22,19 @@ extension ColorColorExtension on ui.Color {
 
     final p = percent / 100;
 
+    // The exact ARGB32 bytes, formerly exposed via the deprecated
+    // alpha/red/green/blue int getters.
+    final argb = toARGB32();
+    final a = (argb >> 24) & 0xff;
+    final r = (argb >> 16) & 0xff;
+    final g = (argb >> 8) & 0xff;
+    final b = argb & 0xff;
+
     return ui.Color.fromARGB(
-      alpha,
-      red + ((255 - red) * p).round(),
-      green + ((255 - green) * p).round(),
-      blue + ((255 - blue) * p).round(),
+      a,
+      r + ((255 - r) * p).round(),
+      g + ((255 - g) * p).round(),
+      b + ((255 - b) * p).round(),
     );
   }
 }
