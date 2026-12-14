@@ -14,7 +14,7 @@ extension ColorStringExtension on String {
 }
 
 extension ColorColorExtension on ui.Color {
-  String get colorToArgbString => value.colorIntToArgbString;
+  String get colorToArgbString => toARGB32().colorIntToArgbString;
 
   ui.Color brighten([int percent = 12]) {
     assert(1 <= percent && percent <= 100,
