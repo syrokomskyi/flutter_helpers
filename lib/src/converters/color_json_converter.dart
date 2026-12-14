@@ -13,5 +13,5 @@ class ColorJsonConverter implements JsonConverter<Color, String?> {
   }
 
   @override
-  String toJson(Color o) => o.toString();
+  String toJson(Color o) => o.colorToArgbString;
 }
