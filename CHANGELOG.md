@@ -5,6 +5,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 ## Unreleased
+- Deleted the empty `void main() {}` test placeholder; the package honestly has no test coverage today.
 
 - Migrated color channel accessors off the deprecated getters and removed dead analyzer plugin config.
 
