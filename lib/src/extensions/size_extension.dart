@@ -22,29 +22,37 @@ extension StringSizeExtension on String {
   ui.Size get likeSize {
     final s = trim();
     if (s.isEmpty) {
-      return ui.Size.zero;
+      throw FormatException('Expected one or two numeric dimensions.', this);
     }
 
-    final l = s.split(RegExp('[ ,xX]+'));
-    if (l.length == 1) {
-      final x = double.tryParse(l.first);
-      return x == null ? ui.Size.zero : ui.Size(x, x);
+    final parts = s.split(RegExp('[ ,xX]+'));
+    if (parts.length > 2) {
+      throw FormatException(
+        'Expected at most two numeric dimensions.',
+        this,
+      );
     }
 
-    assert(
-        l.length == 2,
-        'String should be contains the numeric values'
-        ' separated the spaces.'
-        ' Has: `$l`');
+    final x = double.tryParse(parts.first);
+    if (x == null) {
+      throw FormatException(
+        'Cannot parse the first dimension.',
+        this,
+      );
+    }
 
-    final sx = l[0];
-    final x = double.tryParse(sx);
-    assert(x != null, "Can't parse X from `$sx`");
+    if (parts.length == 1) {
+      return ui.Size(x, x);
+    }
 
-    final sy = l[1];
-    final y = double.tryParse(sy);
-    assert(y != null, "Can't parse Y from `$sy`");
+    final y = double.tryParse(parts[1]);
+    if (y == null) {
+      throw FormatException(
+        'Cannot parse the second dimension.',
+        this,
+      );
+    }
 
-    return ui.Size(x ?? 0, y ?? 0);
+    return ui.Size(x, y);
   }
 }

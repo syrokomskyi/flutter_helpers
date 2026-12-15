@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io' as io show Platform;
 import 'dart:math';
 import 'dart:ui' as ui;
@@ -33,7 +34,17 @@ ui.Color randomColor([List<ui.Color>? source]) =>
 
 ui.Color stableColor(String text, [List<ui.Color>? source]) {
   final colors = source ?? allColors;
-  return colors[text.hashCode % colors.length];
+  return colors[_stableStringHash(text) % colors.length];
+}
+
+int _stableStringHash(String text) {
+  var hash = 0x811c9dc5;
+  for (final byte in utf8.encode(text)) {
+    hash ^= byte;
+    hash = (hash * 0x01000193) & 0xffffffff;
+  }
+
+  return hash;
 }
 
 bool get isFlutterTestEnvironment =>

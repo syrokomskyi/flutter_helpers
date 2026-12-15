@@ -16,35 +16,19 @@ class Aware {
 
   Vector2 realScreenSize() => screenSize() * devicePixelRatio();
 
-  /*
-  Vector2 screenSize() => (screenOrientation().isLandscape &&
-          MediaQuery.of(context).size.x >
-              MediaQuery.of(context).size.y)
-      ? MediaQuery.of(context).size.toVector2()
-      : MediaQuery.of(context).size.toVector2().swapped;
-  */
-  //Vector2 screenSize() =>
-  //    _isCorrectContext() ? MediaQuery.of(context).size.toVector2() : Vector2.zero();
   Vector2 screenSize() {
     if (!isCorrectContext(_context) && isFlutterTestEnvironment) {
       return defaultScreenSize;
     }
 
     final ss = MediaQuery.of(_context).size;
+    final size = Vector2(ss.width, ss.height);
 
-    if (ss.width < ss.height && isScreenPortrait()) {
-      return Vector2(ss.width, ss.height);
+    if (isScreenLandscape()) {
+      return size.x >= size.y ? size : size.swapped;
     }
 
-    if (ss.width >= ss.height && isScreenLandscape()) {
-      return Vector2(ss.width, ss.height);
-    }
-
-    if (ss.width < ss.height && isScreenLandscape()) {
-      return Vector2(ss.height, ss.width);
-    }
-
-    return Vector2(ss.width, ss.height);
+    return size.x <= size.y ? size : size.swapped;
   }
 
   double devicePixelRatio() => isCorrectContext(_context)

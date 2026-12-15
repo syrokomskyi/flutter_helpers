@@ -10,10 +10,29 @@ class CurveJsonConverter implements JsonConverter<Curve, String?> {
 
   @override
   Curve fromJson(String? s) {
-    assert(s == null || s.isCurve);
-    return s?.buildCurve ?? defaultCurve;
+    if (s == null) {
+      return defaultCurve;
+    }
+
+    final curve = s.buildCurve;
+    if (curve == null) {
+      throw FormatException('Unknown curve name.', s);
+    }
+
+    return curve;
   }
 
   @override
-  String toJson(Curve o) => o.s;
+  String toJson(Curve o) {
+    final name = o.s;
+    if (name.isEmpty) {
+      throw ArgumentError.value(
+        o,
+        'o',
+        'Curve is outside the serializable vocabulary.',
+      );
+    }
+
+    return name;
+  }
 }

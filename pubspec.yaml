@@ -1,6 +1,6 @@
 name: flutter_helpers
 description: Helpers for Flutter's development. See also `dart_helpers`.
-repository: https://github.com/signmotion/flutter_helpers
+repository: https://github.com/syrokomskyi/flutter_helpers
 publish_to: none
 
 # Format:
@@ -15,7 +15,7 @@ environment:
   sdk: ">=3.2.6 <4.0.0"
 
 dependencies:
-  material_ui: ^1.13.0
+  material_ui: ^1.14.0
   dart_helpers:
     path: ../dart_helpers
   flutter:

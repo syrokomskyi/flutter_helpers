@@ -7,12 +7,12 @@ class SizeIntNullJsonConverter implements JsonConverter<ui.Size?, List?> {
 
   @override
   ui.Size? fromJson(List? l) => l == null || l.length < 2
-      ? ui.Size.zero
+      ? null
       : ui.Size((l[0] as num).roundToDouble(), (l[1] as num).roundToDouble());
 
   @override
-  List<double> toJson(ui.Size? o) =>
-      o == null ? [] : [o.width.roundToDouble(), o.height.roundToDouble()];
+  List<double>? toJson(ui.Size? o) =>
+      o == null ? null : [o.width.roundToDouble(), o.height.roundToDouble()];
 }
 
 class SizeIntJsonConverter implements JsonConverter<ui.Size, List> {

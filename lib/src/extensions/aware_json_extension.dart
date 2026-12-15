@@ -11,5 +11,5 @@ extension AwareJsonExtension on Aware {
         'screen orientation': screenOrientation().sd,
       };
 
-  String get sjson => json.toString();
+  String get sjson => json.sjson;
 }

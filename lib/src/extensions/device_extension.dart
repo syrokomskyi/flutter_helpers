@@ -21,10 +21,10 @@ extension OrientationExtension on Orientation {
 }
 
 extension OrientationBuildStringExtension on String {
-  Orientation? get buildDeviceOrientation =>
+  Orientation? get buildOrientation =>
       OrientationExtension.orientationList[this];
 
-  bool get isDeviceOrientation => buildDeviceOrientation != null;
+  bool get isOrientation => buildOrientation != null;
 }
 
 extension DeviceOrientationExtension on DeviceOrientation {
