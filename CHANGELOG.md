@@ -1,22 +1,41 @@
-# Change Log
+# Changelog
 
-All notable changes to the project `FlutterHelpers` will be documented in this file.
-See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
-
+All notable changes to this project are documented here. Entries are grouped by type; repetitive documentation, CI, and dependency-only maintenance is summarized.
 
 ## Unreleased
-- Fixed nullable size JSON conversion so null round-trips as null instead of becoming `Size.zero` or an empty list.
-- Expanded standard curve serialization, made malformed curve names throw `FormatException`, and made unsupported curve objects throw `ArgumentError` instead of silently changing meaning.
-- Made size-string parsing reject malformed input consistently in debug and release builds.
-- Canonicalized `Aware` screen dimensions symmetrically for portrait and landscape data.
-- Made `Aware.sjson` emit valid JSON.
-- Renamed the colliding `Orientation` string helpers to `buildOrientation` and `isOrientation`; `buildDeviceOrientation` remains reserved for `DeviceOrientation`.
-- Made `stableColor` use an explicit deterministic FNV-1a hash instead of runtime object hash codes.
-- Replaced the template README with real usage and verification documentation, corrected package metadata, and updated `material_ui` to 1.14.0.
-- Replaced the empty `void main() {}` test placeholder with behavioral coverage for colors, sizes, curves, orientation, and `Aware`.
 
-- Migrated color channel accessors off the deprecated getters and removed dead analyzer plugin config.
+## 1.0.0
+
+### Breaking
+
+- Renamed the colliding `Orientation` string helpers to `buildOrientation` and `isOrientation`; `buildDeviceOrientation` remains reserved for `DeviceOrientation`.
+
+### Changed
+
+- Advanced the package to the 1.x stabilization baseline as part of the fleet-wide major version reset.
+- Widened the `json_dart` constraint to accept both the previously published 0.x line and the 1.x stabilization line.
+- Made `stableColor` use an explicit deterministic FNV-1a hash instead of runtime object hash codes.
+- Canonicalized `Aware` screen dimensions symmetrically for portrait and landscape data.
+- Migrated color channel accessors off deprecated getters and removed dead analyzer plugin configuration.
+- Updated `material_ui` to 1.14.0 and corrected package metadata.
+
+### Fixed
+
+- Nullable size JSON conversion now round-trips null as null instead of becoming `Size.zero` or an empty list.
+- Expanded standard curve serialization; malformed curve names now throw `FormatException` and unsupported curve objects throw `ArgumentError` instead of silently changing meaning.
+- Size-string parsing rejects malformed input consistently in debug and release builds.
+- `Aware.sjson` now emits valid JSON.
+
+### Docs
+
+- Replaced the template README with real usage and verification documentation.
+
+### CI/Infra
+
+- Replaced the empty test placeholder with behavioral coverage for colors, sizes, curves, orientation, and `Aware`.
 
 ## 0.1.0
 
-* Initial release.
+### Added
+
+- Initial release.
