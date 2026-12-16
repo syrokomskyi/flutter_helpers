@@ -4,6 +4,14 @@ All notable changes to this project are documented here. Entries are grouped by 
 
 ## Unreleased
 
+### Changed
+
+- Raised the minimum Dart SDK constraint to `>=3.13.0 <4.0.0` for the current runtime dependency line.
+- Raised the minimum Flutter constraint to `>=3.47.0` for the current Flutter package dependency line.
+- Updated fleet-internal dependency constraints to the new published line: `json_dart` `^1.1.0`.
+- Updated development dependency constraints: `json_annotation` `^4.12.0`.
+- Removed deprecated lint-rule entries from the analyzer configuration.
+
 ## 1.0.0
 
 ### Breaking

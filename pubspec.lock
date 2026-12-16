@@ -176,10 +176,10 @@ packages:
     dependency: "direct main"
     description:
       name: json_dart
-      sha256: aff02bc96175b6d7be6f9e6d015ec14a158fe774f205d3d7546d557e8c6c05a3
+      sha256: "3f8f2974bdb3d07c196b8d151e30bd25dc2df6168cd760b86d5a05355848c7ce"
       url: "https://pub.dev"
     source: hosted
-    version: "0.1.5"
+    version: "1.1.0"
   leak_tracker:
     dependency: transitive
     description:
