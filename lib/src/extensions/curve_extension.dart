@@ -50,10 +50,7 @@ extension CurveExtension on Curve {
   };
 
   String get s =>
-      curveList.keys.firstWhereOrNull(
-        (key) => curveList[key] == this,
-      ) ??
-      '';
+      curveList.keys.firstWhereOrNull((key) => curveList[key] == this) ?? '';
 }
 
 extension CurveBuildStringExtension on String {

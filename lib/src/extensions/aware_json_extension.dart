@@ -7,9 +7,9 @@ import 'device_extension.dart';
 
 extension AwareJsonExtension on Aware {
   JsonMap get json => <String, dynamic>{
-        'screen size': screenSize().json,
-        'screen orientation': screenOrientation().sd,
-      };
+    'screen size': screenSize().json,
+    'screen orientation': screenOrientation().sd,
+  };
 
   String get sjson => json.sjson;
 }

@@ -22,8 +22,10 @@ bool isCorrectContext(material.BuildContext context) {
   }
 }
 
-List<ui.Color> get allColors =>
-    [...material.Colors.primaries, ...material.Colors.accents];
+List<ui.Color> get allColors => [
+  ...material.Colors.primaries,
+  ...material.Colors.accents,
+];
 
 ui.Color get randomAccentColor => randomColor(material.Colors.accents);
 

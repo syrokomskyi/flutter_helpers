@@ -36,10 +36,7 @@ Future<Aware> pumpAware(
       ),
       child: Builder(
         builder: (context) {
-          aware = Aware(
-            context,
-            defaultScreenSize ?? Vector2(123, 456),
-          );
+          aware = Aware(context, defaultScreenSize ?? Vector2(123, 456));
           return const SizedBox();
         },
       ),
@@ -128,11 +125,9 @@ void main() {
 
       final decoded = jsonDecode(aware.sjson) as Map<String, dynamic>;
       expect(
-          decoded.keys,
-          containsAll(<String>[
-            'screen size',
-            'screen orientation',
-          ]));
+        decoded.keys,
+        containsAll(<String>['screen size', 'screen orientation']),
+      );
       expect(decoded['screen size'], <num>[400, 800]);
       expect(decoded['screen orientation'], 'portrait');
     });

@@ -13,8 +13,9 @@ extension OrientationExtension on Orientation {
   bool get isLandscape => this == Orientation.landscape;
 
   String get sd =>
-      orientationList.keys
-          .firstWhereOrNull((key) => orientationList[key] == this) ??
+      orientationList.keys.firstWhereOrNull(
+        (key) => orientationList[key] == this,
+      ) ??
       '';
 
   String get ss => sd == 'portrait' ? 'portrait' : 'landscape';

@@ -54,13 +54,7 @@ void main() {
     });
 
     test('rejects malformed input in all build modes', () {
-      for (final input in <String>[
-        '',
-        'abc',
-        '10 abc',
-        'abc 20',
-        '10 20 30',
-      ]) {
+      for (final input in <String>['', 'abc', '10 abc', 'abc 20', '10 20 30']) {
         expect(
           () => input.likeSize,
           throwsFormatException,

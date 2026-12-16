@@ -22,16 +22,15 @@ void main() {
 
     test('returns the same color for repeated input', () {
       expect(
-          stableColor('repeatable', colors), stableColor('repeatable', colors));
+        stableColor('repeatable', colors),
+        stableColor('repeatable', colors),
+      );
     });
   });
 
   group('randomColor', () {
     test('selects a member of the provided palette', () {
-      const colors = <ui.Color>[
-        ui.Color(0xFF000001),
-        ui.Color(0xFF000002),
-      ];
+      const colors = <ui.Color>[ui.Color(0xFF000001), ui.Color(0xFF000002)];
 
       expect(colors, contains(randomColor(colors)));
     });

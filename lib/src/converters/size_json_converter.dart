@@ -24,6 +24,8 @@ class SizeIntJsonConverter implements JsonConverter<ui.Size, List> {
       : ui.Size((l[0] as num).roundToDouble(), (l[1] as num).roundToDouble());
 
   @override
-  List<double> toJson(ui.Size o) =>
-      [o.width.roundToDouble(), o.height.roundToDouble()];
+  List<double> toJson(ui.Size o) => [
+    o.width.roundToDouble(),
+    o.height.roundToDouble(),
+  ];
 }

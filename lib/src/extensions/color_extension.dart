@@ -17,8 +17,10 @@ extension ColorColorExtension on ui.Color {
   String get colorToArgbString => toARGB32().colorIntToArgbString;
 
   ui.Color brighten([int percent = 12]) {
-    assert(1 <= percent && percent <= 100,
-        'Percentage must be between 1 and 100.');
+    assert(
+      1 <= percent && percent <= 100,
+      'Percentage must be between 1 and 100.',
+    );
 
     final p = percent / 100;
 

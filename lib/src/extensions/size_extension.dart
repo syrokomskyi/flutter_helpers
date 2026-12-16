@@ -27,18 +27,12 @@ extension StringSizeExtension on String {
 
     final parts = s.split(RegExp('[ ,xX]+'));
     if (parts.length > 2) {
-      throw FormatException(
-        'Expected at most two numeric dimensions.',
-        this,
-      );
+      throw FormatException('Expected at most two numeric dimensions.', this);
     }
 
     final x = double.tryParse(parts.first);
     if (x == null) {
-      throw FormatException(
-        'Cannot parse the first dimension.',
-        this,
-      );
+      throw FormatException('Cannot parse the first dimension.', this);
     }
 
     if (parts.length == 1) {
@@ -47,10 +41,7 @@ extension StringSizeExtension on String {
 
     final y = double.tryParse(parts[1]);
     if (y == null) {
-      throw FormatException(
-        'Cannot parse the second dimension.',
-        this,
-      );
+      throw FormatException('Cannot parse the second dimension.', this);
     }
 
     return ui.Size(x, y);
